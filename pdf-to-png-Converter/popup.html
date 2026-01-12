@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to PNG Converter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>PDF to PNG</h1>
+      <p class="subtitle">Convert with transparent backgrounds</p>
+    </header>
+
+    <div id="upload-section" class="upload-section">
+      <div class="dropzone" id="dropzone">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17,8 12,3 7,8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <p class="dropzone-text">Drop PDF here or click to upload</p>
+        <input type="file" id="file-input" accept=".pdf" hidden>
+      </div>
+    </div>
+
+    <div id="converter-section" class="converter-section hidden">
+      <div class="file-info">
+        <span class="file-name" id="file-name"></span>
+        <button class="btn-icon" id="close-file" title="Remove file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings">
+        <div class="setting-row">
+          <label for="dpi-select">Quality (DPI)</label>
+          <select id="dpi-select">
+            <option value="72">72 DPI (Fast)</option>
+            <option value="150" selected>150 DPI (Balanced)</option>
+            <option value="300">300 DPI (High Quality)</option>
+            <option value="600">600 DPI (Print Quality)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="transparent-toggle">Transparent Background</label>
+          <label class="toggle">
+            <input type="checkbox" id="transparent-toggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="pages-header">
+        <span id="pages-count">0 pages</span>
+        <div class="pages-actions">
+          <button class="btn-link" id="select-all">Select All</button>
+          <button class="btn-link" id="deselect-all">Deselect All</button>
+        </div>
+      </div>
+
+      <div class="pages-grid" id="pages-grid"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="convert-btn" disabled>
+          <span id="convert-text">Convert Selected</span>
+        </button>
+        <button class="btn btn-secondary hidden" id="download-all-btn">
+          Download All as ZIP
+        </button>
+      </div>
+
+      <div class="progress-section hidden" id="progress-section">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">Converting...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/jszip.min.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

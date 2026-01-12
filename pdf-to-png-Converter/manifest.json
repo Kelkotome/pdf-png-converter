@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PDF to PNG Converter",
+  "version": "1.0.1",
+  "description": "Convert PDF pages to high-quality PNG images with transparent backgrounds. Perfect for presentations and design tools.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "PDF to PNG Converter"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["downloads"],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/pdf.worker.min.mjs"],
+      "matches": ["<all_urls>"],
+      "extension_ids": []
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
